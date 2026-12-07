@@ -7,7 +7,7 @@ export default defineConfig({
   build: { format: "directory" },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/merci/"),
+      filter: (page) => !["/merci/", "/recrutement/"].some((p) => page.includes(p)),
     }),
   ],
 });

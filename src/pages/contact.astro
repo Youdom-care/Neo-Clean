@@ -41,15 +41,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     </div>
   </section>
 
-  <section class="section section--paper">
-    <div class="wrap job">
-      <div>
-        <h2>Vous cherchez un emploi ?</h2>
-        <p class="lede">Nous recrutons des agents d'entretien et des aides ménagères en CDI à Paris et en Île-de-France.</p>
-      </div>
-      <a class="btn btn--primary" href="/recrutement/">Voir les offres</a>
-    </div>
-  </section>
+  <p class="wrap job">Candidature ? Le formulaire de devis est réservé aux clients. Pour postuler, écrivez-nous par e-mail depuis la page <a href="/recrutement/" rel="nofollow">Nous rejoindre</a>.</p>
 </Base>
 
 <style>
@@ -111,14 +103,9 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     margin-top: 8px;
   }
   .job {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .job > div {
-    display: grid;
-    gap: 10px;
+    padding-bottom: 56px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-align: center;
   }
 </style>

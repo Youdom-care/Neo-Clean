@@ -7,7 +7,7 @@ import CtaBand from "../components/CtaBand.astro";
 import Process from "../components/Process.astro";
 import { site } from "../data/site";
 import { prixParService, netParService } from "../data/tarifs";
-import { getServices, getZones, zoneHref, serviceHref, type ServiceEntry } from "../lib/content";
+import { getServices, getZones, getVilles, zoneHref, serviceHref, type ServiceEntry } from "../lib/content";
 
 export async function getStaticPaths() {
   const services = await getServices();
@@ -32,6 +32,7 @@ const related = [1, 2, 3, 4]
   .map((k) => sameAudience[(pos + k) % sameAudience.length])
   .filter((x, i, arr) => x.id !== entry.id && arr.indexOf(x) === i);
 const zones = await getZones();
+const villes = isPro ? await getVilles() : [];
 const devisHref = isPro ? `/devis/?service=${entry.id}` : `/devis/?type=particulier&service=${entry.id}`;
 const [heroPhoto, ...morePhotos] = s.photos;
 const prix = prixParService[entry.id] ?? "sur devis";
@@ -184,9 +185,19 @@ const schema = [
         <h2>{s.title} à Paris et en Île-de-France</h2>
         <p class="lede">Nos équipes sont organisées par département pour intervenir à l'heure, avec des agents qui habitent à proximité de vos locaux.</p>
       </div>
-      <ul class="chips">
-        {zones.map((z) => <li><a href={zoneHref(z)}><Icon name="pin" size={16} />{z.data.name} ({z.data.code})</a></li>)}
-      </ul>
+      <div class="zones__lists">
+        <ul class="chips">
+          {zones.map((z) => <li><a href={zoneHref(z)}><Icon name="pin" size={16} />{z.data.name} ({z.data.code})</a></li>)}
+        </ul>
+        {villes.length > 0 && (
+          <>
+            <h3>Principales villes</h3>
+            <ul class="chips chips--small">
+              {villes.map((v) => <li><a href={zoneHref(v)}>{v.data.name}</a></li>)}
+            </ul>
+          </>
+        )}
+      </div>
     </div>
   </section>
 
@@ -526,6 +537,18 @@ const schema = [
   .zones > div {
     display: grid;
     gap: 14px;
+  }
+  .zones__lists {
+    display: grid;
+    gap: 14px;
+  }
+  .chips--small a {
+    padding: 5px 12px;
+    font-size: 0.87rem;
+  }
+  .zones__lists h3 {
+    font-size: 1rem;
+    margin-top: 8px;
   }
   .zones .chips :global(svg) {
     color: var(--pink);

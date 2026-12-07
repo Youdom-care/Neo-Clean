@@ -16,7 +16,7 @@ const profiles = [
 const frequencies = ["Une seule fois", "1 fois par semaine", "2 à 3 fois par semaine", "4 à 5 fois par semaine", "Tous les jours", "Je ne sais pas encore"];
 ---
 <Base
-  title="Demande de devis gratuit | Neo Clean"
+  title="Devis nettoyage gratuit à Paris et Île-de-France | Neo Clean"
   description="Demandez un devis gratuit pour le nettoyage de vos locaux ou le ménage à domicile à Paris et en Île-de-France. Réponse sous 24 h ouvrées."
 >
   <PageHero
@@ -28,6 +28,7 @@ const frequencies = ["Une seule fois", "1 fois par semaine", "2 à 3 fois par se
   <section class="section">
     <div class="wrap layout">
       <form id="quote" class="quote" action={site.formEndpoint} method="post" novalidate>
+        <p class="jobnote">Formulaire réservé aux demandes de devis. Vous cherchez un emploi ? Les candidatures envoyées ici ne sont pas traitées : <a href="/recrutement/" rel="nofollow">postulez par e-mail</a>.</p>
         <ol class="progress" aria-hidden="true">
           <li class="is-on">Vous</li>
           <li>Besoin</li>
@@ -461,6 +462,14 @@ const frequencies = ["Une seule fois", "1 fois par semaine", "2 à 3 fois par se
   }
   .nav .btn:only-child {
     margin-left: auto;
+  }
+  .jobnote {
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.9rem;
   }
   .aside {
     display: grid;
